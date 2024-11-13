@@ -41,3 +41,6 @@ Ce modèle est conçu pour un système de vote où les étudiants peuvent se por
 
 
 ![](https://s3.hedgedoc.org/hd1-demo/uploads/76062b8d-d4d5-4a3e-803b-617e3e042025.png)
+
+# CODE SQL
+```
