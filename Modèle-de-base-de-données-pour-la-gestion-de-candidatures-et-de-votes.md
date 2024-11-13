@@ -44,3 +44,16 @@ Ce modèle est conçu pour un système de vote où les étudiants peuvent se por
 
 # CODE SQL
 ```
+CREATE DATABASE vote_uac;
+USE vote_uac;
+
+CREATE TABLE etudiant(id INT PRIMARY KEY, matricule TEXT, pwd TEXT, nom TEXT, postnom TEXT, prenom TEXT);
+
+CREATE TABLE poste(id INT PRIMARY KEY, description TEXT);
+
+CREATE TABLE candidature(id INT PRIMARY KEY, dateCandidature date, idEtudiant INT, idPoste INT, FOREIGN KEY(idEtudiant) REFERENCES etudiant(id), FOREIGN KEY(idPoste) REFERENCES poste(id));
+
+CREATE TABLE vote(id INT PRIMARY KEY, dateHeure DATETIME, idEtudiant INT, idCandidature INT, FOREIGN KEY(idEtudiant) REFERENCES etudiant(id), FOREIGN KEY(idCandidature) REFERENCES candidature(id));
+
+INSERT INTO etudiant(id , matricule , pwd , nom , postnom , prenom ) VALUES(1,"geniInfo52021","1234","Daniel","Envi","Nobel");
+```
