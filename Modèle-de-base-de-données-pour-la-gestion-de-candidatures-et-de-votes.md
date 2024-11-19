@@ -40,7 +40,9 @@ Etudiant ↔ Votes ↔ Candidature : Un étudiant peut voter pour plusieurs cand
 Ce modèle est conçu pour un système de vote où les étudiants peuvent se porter candidats pour divers postes et voter pour leurs pairs.
 
 
-![](https://s3.hedgedoc.org/hd1-demo/uploads/76062b8d-d4d5-4a3e-803b-617e3e042025.png)
+![](https://s3.hedgedoc.org/hd1-demo/uploads/76062b8d-d4d5-4a
+![screenshot-app_diagrams_net-2024_11_13-11_06_56](https://github.com/user-attachments/assets/f62d2ece-072d-46fc-9dd8-acb9da607af0)
+3e-803b-617e3e042025.png)
 
 # CODE SQL
 ```
