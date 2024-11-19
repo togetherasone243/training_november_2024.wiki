@@ -39,8 +39,9 @@ Candidature ↔ Poste : Un poste peut avoir plusieurs candidatures, mais chaque 
 Etudiant ↔ Votes ↔ Candidature : Un étudiant peut voter pour plusieurs candidatures, et chaque vote est lié à un étudiant et à une candidature spécifique.
 Ce modèle est conçu pour un système de vote où les étudiants peuvent se porter candidats pour divers postes et voter pour leurs pairs.
 
+![screenshot-app_diagrams_net-2024_11_13-11_06_56](https://github.com/user-attachments/assets/4bdb03d0-df79-4f5b-8de8-b9e4f00eb02f)
 
-![](https://s3.hedgedoc.org/hd1-demo/uploads/76062b8d-d4d5-4a
+
 
 # CODE SQL
 ```
