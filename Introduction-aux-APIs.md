@@ -156,20 +156,18 @@ Slim est un micro-framework PHP qui permet de créer facilement des APIs. Il est
 Dans `config/db.php` :
 
 ```php
-
 <?php
-use PDO;
 
 class DB {
     public static function connect() {
-        $host = getenv('DB_HOST');
-        $db = getenv('DB_NAME');
-        $user = getenv('DB_USER');
-        $pass = getenv('DB_PASS');
+        $host = $_ENV['DB_HOST'];
+        $db = $_ENV['DB_NAME'];
+        $user = $_ENV['DB_USER'];
+        $pass = $_ENV['DB_PASS'];
 
         $dsn = "mysql:host=$host;dbname=$db;charset=utf8mb4";
-        $pdo = new PDO($dsn, $user, $pass);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo = new \PDO($dsn, $user, $pass);
+        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
         return $pdo;
     }
 }
@@ -183,13 +181,20 @@ class DB {
 Dans `index.php` :
 
 ```php
-
+<?php
 require 'vendor/autoload.php';
-require 'config/db.php';
 
 use Slim\Factory\AppFactory;
 
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+require 'config/db.php';
+
 $app = AppFactory::create();
+
+$app->addErrorMiddleware(true, true, true);
+$app->addRoutingMiddleware();
 
 // 1. Récupérer toutes les tâches
 $app->get('/tasks', function ($request, $response) {
@@ -203,20 +208,20 @@ $app->get('/tasks', function ($request, $response) {
 // 2. Ajouter une nouvelle tâche
 $app->post('/tasks', function ($request, $response) {
     $db = DB::connect();
-    $data = $request->getParsedBody();
+    $data = json_decode(file_get_contents('php://input'), true);
     $stmt = $db->prepare("INSERT INTO tasks (title, description) VALUES (?, ?)");
     $stmt->execute([$data['title'], $data['description']]);
-    $response->getBody()->write(json_encode(["message" => "Tâche créée avec succès !"]));
+    $response->getBody()->write(json_encode(["message" => "Task created successfully !"]));
     return $response->withHeader('Content-Type', 'application/json');
 });
 
 // 3. Mettre à jour une tâche
 $app->put('/tasks/{id}', function ($request, $response, $args) {
     $db = DB::connect();
-    $data = $request->getParsedBody();
+    $data = json_decode(file_get_contents('php://input'), true);
     $stmt = $db->prepare("UPDATE tasks SET title = ?, description = ? WHERE id = ?");
     $stmt->execute([$data['title'], $data['description'], $args['id']]);
-    $response->getBody()->write(json_encode(["message" => "Tâche mise à jour avec succès !"]));
+    $response->getBody()->write(json_encode(["message" => "Task updated successfully !"]));
     return $response->withHeader('Content-Type', 'application/json');
 });
 
@@ -225,7 +230,7 @@ $app->delete('/tasks/{id}', function ($request, $response, $args) {
     $db = DB::connect();
     $stmt = $db->prepare("DELETE FROM tasks WHERE id = ?");
     $stmt->execute([$args['id']]);
-    $response->getBody()->write(json_encode(["message" => "Tâche supprimée avec succès !"]));
+    $response->getBody()->write(json_encode(["message" => "Task deleted successfully !"]));
     return $response->withHeader('Content-Type', 'application/json');
 });
 
@@ -233,6 +238,22 @@ $app->run();
 
 ```
 
+fichier SQL de base : 
+```sql
+CREATE TABLE IF NOT EXISTS tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Optional: Insert some sample data
+INSERT INTO tasks (title, description) VALUES
+    ('First task', 'Description of the first task'),
+    ('Second task', 'Description of the second task');
+```
+Pour démarrer le serveur `php -S localhost:7000` puis visiter `http://localhost:7000/tasks` pour voir la liste des tasks
 ---
 
 ### Conclusion
