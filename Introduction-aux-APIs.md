@@ -1,3 +1,5 @@
+Reference code complet : https://github.com/togetherasone243/training_november_2024/tree/main/intro-apis
+
 ### Introduction : C'est quoi une API ?
 
 **API** signifie **Application Programming Interface** (Interface de Programmation d’Application). Elle permet à différents logiciels de communiquer entre eux. Prenons un exemple :
