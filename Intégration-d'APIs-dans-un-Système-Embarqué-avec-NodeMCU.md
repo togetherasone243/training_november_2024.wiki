@@ -164,5 +164,3 @@ if (isset($donnees["etat"])) {
     - L’importance des APIs pour partager des données en temps réel.
 - **Discussion** :
     - Cas d'utilisation pratiques de cette technologie : surveillance de sécurité, gestion d’objets connectés, etc.
-
-En suivant ce programme, tes participants auront une vue claire sur l’intégration des microcontrôleurs dans des systèmes IoT connectés, et seront prêts à explorer des applications plus avancées. Bon succès avec ta session !
